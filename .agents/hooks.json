@@ -1,0 +1,63 @@
+{
+  "smartchef-guard": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./.agents/hooks/pre_invocation.js",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./.agents/hooks/safety_gate.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./.agents/hooks/post_tool_validator.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "frontend-checks": {
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./.agents/hooks/frontend_checks.js",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  },
+  "backend-checks": {
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./.agents/hooks/backend_checks.js",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

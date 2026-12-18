@@ -1,3 +1,3 @@
-from app.types.item import ItemId
+from app.types.recipe import DietType
 
-__all__ = ["ItemId"]
+__all__ = ["DietType"]

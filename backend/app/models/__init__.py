@@ -1,3 +1,17 @@
-from app.models.item import ItemCreate, ItemInDb, ItemResponse, ItemUpdate
+from app.models.recipe import (
+    GeneratedRecipe,
+    RecipeGenerationRequest,
+    RecipeGenerationResponse,
+    SavedRecipeCreate,
+    SavedRecipeInDb,
+    SavedRecipeResponse,
+)
 
-__all__ = ["ItemCreate", "ItemInDb", "ItemResponse", "ItemUpdate"]
+__all__ = [
+    "GeneratedRecipe",
+    "RecipeGenerationRequest",
+    "RecipeGenerationResponse",
+    "SavedRecipeCreate",
+    "SavedRecipeInDb",
+    "SavedRecipeResponse",
+]

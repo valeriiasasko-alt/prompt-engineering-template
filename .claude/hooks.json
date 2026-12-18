@@ -1,0 +1,39 @@
+{
+  "hooks": [
+    {
+      "when": "beforeToolCall",
+      "name": "require-recipe-generation-docs",
+      "condition": "toolCall.kind === 'toolUse' && toolCall.name === 'write' && toolCall.input.file_path.includes('frontend/src/features/recipe-generation')",
+      "action": {
+        "type": "message",
+        "content": "Before modifying recipe generation code, ensure you've read and followed the specifications in docs/recipe-generation/"
+      }
+    },
+    {
+      "when": "beforeToolCall",
+      "name": "require-saved-recipes-docs",
+      "condition": "toolCall.kind === 'toolUse' && toolCall.name === 'write' && toolCall.input.file_path.includes('frontend/src/features/saved-recipes')",
+      "action": {
+        "type": "message",
+        "content": "Before modifying saved recipes code, ensure you've read and followed the specifications in docs/saved-recipes/"
+      }
+    },
+    {
+      "when": "beforeToolCall",
+      "name": "check-frontend-backend-sync",
+      "condition": "toolCall.kind === 'toolUse' && toolCall.name === 'write' && (toolCall.input.file_path.includes('frontend') || toolCall.input.file_path.includes('backend'))",
+      "action": {
+        "type": "message",
+        "content": "Remember: This is a full-stack feature. Ensure both frontend and backend are implemented together. Check docs/ for full specifications."
+      }
+    },
+    {
+      "when": "onStartup",
+      "name": "project-welcome",
+      "action": {
+        "type": "message",
+        "content": "Welcome to SmartChef! 📚\n\nThis is an AI recipe generator app with two main features:\n1. Recipe Generation - AI-powered recipe suggestions\n2. Saved Recipes - Local cookbook for saving favorites\n\nCurrent step: Step 1 (Rules, skills, hooks configured)\n\nReady to implement the full specification from brd.txt? Run /run after completing Step 1 setup."
+      }
+    }
+  ]
+}

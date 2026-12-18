@@ -1,15 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit'
 
-import { itemsApi } from '@/store/api/itemsApi'
+import { recipesApi } from '@/store/api/recipesApi'
 import appReducer from '@/store/slices/appSlice'
 
 export const store = configureStore({
   reducer: {
     app: appReducer,
-    [itemsApi.reducerPath]: itemsApi.reducer,
+    [recipesApi.reducerPath]: recipesApi.reducer,
   },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(itemsApi.middleware),
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(recipesApi.middleware),
 })
 
 export type RootState = ReturnType<typeof store.getState>

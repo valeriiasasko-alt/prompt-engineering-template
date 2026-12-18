@@ -1,37 +1,59 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import type { DietType } from '@/types/recipe'
 
-export type ItemDialogMode = 'create' | 'edit' | null
+interface RecipeSearchState {
+  ingredients: string
+  dietType: DietType
+  cookingTime: string
+}
 
 interface AppState {
-  itemDialogMode: ItemDialogMode
-  editingItemId: string | null
+  recipeSearch: RecipeSearchState
+  lastGeneratedRecipes: number
 }
 
 const initialState: AppState = {
-  itemDialogMode: null,
-  editingItemId: null,
+  recipeSearch: {
+    ingredients: '',
+    dietType: 'regular',
+    cookingTime: '',
+  },
+  lastGeneratedRecipes: 0,
 }
 
 const appSlice = createSlice({
   name: 'app',
   initialState,
   reducers: {
-    openCreateItemDialog(state) {
-      state.itemDialogMode = 'create'
-      state.editingItemId = null
+    setIngredients(state, action: PayloadAction<string>) {
+      state.recipeSearch.ingredients = action.payload
     },
-    openEditItemDialog(state, action: PayloadAction<string>) {
-      state.itemDialogMode = 'edit'
-      state.editingItemId = action.payload
+    setDietType(state, action: PayloadAction<DietType>) {
+      state.recipeSearch.dietType = action.payload
     },
-    closeItemDialog(state) {
-      state.itemDialogMode = null
-      state.editingItemId = null
+    setCookingTime(state, action: PayloadAction<string>) {
+      state.recipeSearch.cookingTime = action.payload
+    },
+    resetSearch(state) {
+      state.recipeSearch.ingredients = ''
+      state.recipeSearch.cookingTime = ''
+    },
+    incrementRecipesGenerated(state) {
+      state.lastGeneratedRecipes += 1
+    },
+    clearLastGenerated(state) {
+      state.lastGeneratedRecipes = 0
     },
   },
 })
 
-export const { openCreateItemDialog, openEditItemDialog, closeItemDialog } =
-  appSlice.actions
+export const {
+  setIngredients,
+  setDietType,
+  setCookingTime,
+  resetSearch,
+  incrementRecipesGenerated,
+  clearLastGenerated,
+} = appSlice.actions
 
 export default appSlice.reducer

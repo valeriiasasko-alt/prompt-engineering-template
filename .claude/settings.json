@@ -1,0 +1,21 @@
+{
+  "allowAutomaticToolExecution": true,
+  "autoApprove": [],
+  "customInstructions": "# SmartChef Project Instructions\n\n## Project Overview\nSmartChef is an AI recipe generator web application that helps users find meal ideas using their available ingredients. The app features:\n\n1. **Recipe Generation** - Generate 2-3 recipes via LLM based on user ingredients and dietary preferences\n2. **Saved Recipes** - Save and manage favorite recipes in a local cookbook\n\n## Tech Stack\n- **Frontend**: React 19 + TypeScript + Vite + shadcn/ui + Redux Toolkit (RTK Query)\n- **Backend**: FastAPI + Pydantic v2 + JSON file storage\n- **Language**: Ukrainian (all UI and AI prompts in Ukrainian)\n- **Diet Filter**: Regular or Vegan (strict - no animal products)\n\n## Project Structure\n```\n├── docs/           # Project documentation (BRD, specs)\n├── frontend/       # React application\n├── backend/        # FastAPI backend\n└── .claude/        # Claude configuration\n```\n\n## Development Guidelines\n\n### Frontend\n- Use Ukrainian language for all UI text\n- Follow existing component structure in `frontend/src/features/`\n- Use RTK Query for all API communication\n- Use shadcn/ui components (Button, Card, Badge, Dialog, etc.)\n- Maintain TypeScript strict mode\n\n### Backend\n- Follow FastAPI best practices with routers, services, models pattern\n- Use Pydantic models for all data validation\n- Store data in JSON files under `backend/data/`\n- All API routes under `/api/` prefix\n\n### AI/Prompt Engineering\n- System prompt must define role as professional chef\n- Always specify Ukrainian language for output\n- Enforce diet restrictions strictly (vegan = no animal products)\n- Request JSON structured output with exact schema\n\n## Workflow\n1. Read BRD in `docs/brd.txt` before implementing features\n2. Check feature-specific docs in `docs/recipe-generation/` and `docs/saved-recipes/`\n3. Implement full-stack features (frontend + backend together)\n4. Test end-to-end flows\n5. Update documentation as needed\n\n## Commands\n- Frontend dev: `cd frontend && npm run dev`\n- Backend dev: `cd backend && uv run dev`\n- Build frontend: `cd frontend && npm run build`\n- Build backend: `cd backend && uv build`\n\n---\n\nWhen implementing features:\n1. Always read the BRD first\n2. Follow the existing code patterns in the project\n3. Keep all code in Ukrainian for user-facing parts\n4. Use TypeScript strict mode and Python type hints\n5. Test changes before marking tasks complete",
+  "models": [
+    {
+      "model": "claude-sonnet-4-20250514",
+      "provider": "anthropic",
+      "tags": []
+    }
+  ],
+  "plugins": [],
+  "skills": [
+    "update-config",
+    "code-review",
+    "simplify",
+    "fewer-permission-prompts",
+    "loop",
+    "run"
+  ]
+}

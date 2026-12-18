@@ -1,0 +1,87 @@
+[
+  {
+    "id": "ua-vegan-beans-spinach",
+    "description": "Українські продукти, веганський режим",
+    "request": {
+      "ingredients": "квасоля, шпинат, помідори",
+      "diet_type": "vegan",
+      "cooking_time": "до 30 хв"
+    },
+    "expected_status": 200,
+    "expected_keyword_groups": [
+      ["квасол", "фасол"],
+      ["шпинат"],
+      ["помідор", "томат"]
+    ]
+  },
+  {
+    "id": "en-regular-potatoes-carrots",
+    "description": "Англійські продукти, звичайний режим",
+    "request": {
+      "ingredients": "potatoes, carrots, onions",
+      "diet_type": "regular",
+      "cooking_time": "до 35 хв"
+    },
+    "expected_status": 200,
+    "expected_keyword_groups": [
+      ["картопл"],
+      ["моркв"],
+      ["цибул"]
+    ]
+  },
+  {
+    "id": "ua-regular-chicken-rice",
+    "description": "Українські продукти, звичайний режим",
+    "request": {
+      "ingredients": "курка, рис, солодкий перець",
+      "diet_type": "regular",
+      "cooking_time": "до 40 хв"
+    },
+    "expected_status": 200,
+    "expected_keyword_groups": [
+      ["кур"],
+      ["рис"],
+      ["перц"]
+    ]
+  },
+  {
+    "id": "en-vegan-tofu-broccoli",
+    "description": "Англійські продукти, веганський режим",
+    "request": {
+      "ingredients": "tofu, mushrooms, broccoli",
+      "diet_type": "vegan",
+      "cooking_time": "до 30 хв"
+    },
+    "expected_status": 200,
+    "expected_keyword_groups": [
+      ["тофу"],
+      ["гриб"],
+      ["брокол"]
+    ]
+  },
+  {
+    "id": "ua-vegan-chickpeas-avocado",
+    "description": "Українські продукти, веганський режим",
+    "request": {
+      "ingredients": "нут, авокадо, кукурудза",
+      "diet_type": "vegan",
+      "cooking_time": "до 25 хв"
+    },
+    "expected_status": 200,
+    "expected_keyword_groups": [
+      ["нут"],
+      ["авокад"],
+      ["кукурудз"]
+    ]
+  },
+  {
+    "id": "ua-vegan-rejects-animal-products",
+    "description": "Веганська перевірка відхиляє продукти тваринного походження",
+    "request": {
+      "ingredients": "курка, яйця, молоко",
+      "diet_type": "vegan"
+    },
+    "expected_status": 400,
+    "expected_error_keywords": ["кур", "яйц", "молок"]
+  }
+]
